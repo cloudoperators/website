@@ -1,0 +1,41 @@
+---
+title: Configuration
+sidebar_position: 1
+description: Configure the operator for your environment.
+---
+
+# Configuration
+
+The operator is configured through Helm values and/or a `ConfigMap`.
+
+## Common values
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `replicaCount` | `1` | Number of controller replicas. |
+| `logLevel` | `info` | One of `debug`, `info`, `warn`, `error`. |
+| `metrics.enabled` | `true` | Expose Prometheus metrics on `:8080`. |
+| `resources.limits.cpu` | `500m` | CPU limit for the controller. |
+
+## Example
+
+```yaml title="values.yaml"
+replicaCount: 2
+logLevel: debug
+metrics:
+  enabled: true
+resources:
+  limits:
+    cpu: "1"
+    memory: 512Mi
+```
+
+Apply with:
+
+```bash
+helm upgrade my-release cloudoperators/operator -f values.yaml
+```
+
+:::warning
+Changing `logLevel` to `debug` in production can significantly increase log volume.
+:::

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Cloudoperators contributors
+# SPDX-License-Identifier: Apache-2.0
+
+cloudops:
+  name: Cloudoperators Team
+  title: Maintainers at cloudoperators
+  url: https://github.com/cloudoperators
+  image_url: https://github.com/cloudoperators.png
+  page: true
+  socials:
+    github: cloudoperators

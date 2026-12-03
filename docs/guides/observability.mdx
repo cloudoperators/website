@@ -1,0 +1,40 @@
+---
+title: Observability
+sidebar_position: 2
+description: Metrics, logs and dashboards.
+---
+
+# Observability
+
+Cloudoperators ships with first-class observability.
+
+## Metrics
+
+Metrics are exposed in Prometheus format on `:8080/metrics`. A `ServiceMonitor`
+is created automatically when `metrics.enabled` is `true`.
+
+```mermaid
+flowchart LR
+    C[Controller] -->|/metrics| P[Prometheus]
+    P --> G[Grafana]
+    P --> A[Alertmanager]
+    A --> S[(Slack / PagerDuty)]
+```
+
+## Suggested alerts
+
+```yaml
+groups:
+  - name: cloud-operators
+    rules:
+      - alert: ReconcileErrors
+        expr: rate(controller_reconcile_errors_total[5m]) > 0
+        for: 10m
+        labels:
+          severity: warning
+```
+
+## Logs
+
+Structured JSON logs are emitted to stdout and can be scraped by any standard
+log pipeline (Fluent Bit, Vector, Loki, …).

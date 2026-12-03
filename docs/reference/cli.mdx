@@ -1,0 +1,30 @@
+---
+title: CLI Reference
+sidebar_position: 1
+description: Command-line interface reference.
+---
+
+# CLI Reference
+
+## `operator serve`
+
+Runs the controller.
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--metrics-bind-address` | `:8080` | Address the metrics endpoint binds to. |
+| `--leader-elect` | `false` | Enable leader election for HA. |
+| `--log-level` | `info` | Logging verbosity. |
+
+```bash
+operator serve --leader-elect --log-level=debug
+```
+
+## `operator version`
+
+Prints version and build metadata.
+
+```bash
+operator version
+# v1.4.2 (commit abc1234, built 2026-11-02)
+```
