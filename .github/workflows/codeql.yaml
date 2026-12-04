@@ -1,4 +1,8 @@
+# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Cloudoperators contributors
+# SPDX-License-Identifier: Apache-2.0
+
 name: CodeQL
+
 on:
   push:
     branches: [ "main" ]
@@ -7,13 +11,16 @@ on:
   schedule:
     - cron: '20 08 * * 1'
 
+permissions:
+  contents: read
+
 jobs:
   codeql:
     permissions:
       security-events: write
       actions: read
       contents: read
-    uses: cloudoperators/common/.github/workflows/shared-codeql.yaml@main
+    uses: cloudoperators/common/.github/workflows/shared-codeql.yaml@9cb36139de44212c098042fa6a9a0b3e811b2b63 # main
     with:
       runs-on: "['ubuntu-latest']"
       language: "['javascript-typescript']"

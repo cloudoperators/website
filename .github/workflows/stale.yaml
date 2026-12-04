@@ -1,11 +1,18 @@
+# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Cloudoperators contributors
+# SPDX-License-Identifier: Apache-2.0
+
 name: Close inactive issues
+
 on:
   schedule:
     - cron: "36 1 * * *"
+
+permissions:
+  contents: read
 
 jobs:
   stale:
     permissions:
       issues: write
       pull-requests: write
-    uses: cloudoperators/common/.github/workflows/shared-stale.yaml@main
+    uses: cloudoperators/common/.github/workflows/shared-stale.yaml@9cb36139de44212c098042fa6a9a0b3e811b2b63 # main
