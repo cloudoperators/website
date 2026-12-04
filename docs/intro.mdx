@@ -1,0 +1,54 @@
+---
+id: intro
+title: Introduction
+sidebar_position: 1
+slug: /intro
+description: What Cloudoperators is and how the documentation is organized.
+---
+
+# Introduction
+
+Welcome to the **Cloudoperators** documentation. Cloudoperators is a collection of
+open source tooling for operating cloud infrastructure at scale, maintained by the
+community at [github.com/cloudoperators](https://github.com/cloudoperators).
+
+## What you'll find here
+
+<div className="row">
+  <div className="col col--4">
+    <h3>🚀 Getting Started</h3>
+    <p>Install the tooling and run your first workflow in minutes.</p>
+  </div>
+  <div className="col col--4">
+    <h3>📚 Guides</h3>
+    <p>Task-oriented, step-by-step instructions for common operations.</p>
+  </div>
+  <div className="col col--4">
+    <h3>🔧 Reference</h3>
+    <p>Configuration options, CLI flags, and API details.</p>
+  </div>
+</div>
+
+## Architecture at a glance
+
+The diagram below is rendered with [Mermaid](https://mermaid.js.org/), which is
+enabled across all Markdown files:
+
+```mermaid
+flowchart LR
+    U[Operator] -->|kubectl / CLI| API[Control Plane]
+    API --> Ctrl[Controllers]
+    Ctrl --> K8s[(Kubernetes)]
+    Ctrl --> Obs[Observability]
+    Obs --> Dash[Dashboards & Alerts]
+```
+
+## Next steps
+
+- Head to [Installation](/docs/getting-started/installation) to set things up.
+- Browse the [Guides](/docs/category/guides) for hands-on tasks.
+- Read the [Blog](/blog) for news and deep dives.
+
+:::tip
+Use the search bar (top right) to find anything quickly — it works fully offline.
+:::

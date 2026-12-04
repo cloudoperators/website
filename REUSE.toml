@@ -1,14 +1,62 @@
-# SPDX-FileCopyrightText: 2024 SAP SE or an SAP affiliate company and Greenhouse contributors
+# SPDX-FileCopyrightText: 2026 SAP SE or an SAP affiliate company and Cloudoperators contributors
 # SPDX-License-Identifier: Apache-2.0
 
 version = 1
-SPDX-PackageName = "<YOUR-REPO-NAME>"
-SPDX-PackageSupplier = "<YOUR-CONTACT (MAIL ADDRESS ETC.)>"
-SPDX-PackageDownloadLocation = "https://github.com/cloudoperators/<YOUR-REPO-NAME>"
+SPDX-PackageName = "website"
+SPDX-PackageSupplier = "SAP SE or an SAP affiliate company"
+SPDX-PackageDownloadLocation = "https://github.com/cloudoperators/website"
 SPDX-PackageComment = "The code in this project may include calls to APIs (\"API Calls\") of\n SAP or third-party products or services developed outside of this project\n (\"External Products\").\n \"APIs\" means application programming interfaces, as well as their respective\n specifications and implementing code that allows software to communicate with\n other software.\n API Calls to External Products are not licensed under the open source license\n that governs this project. The use of such API Calls and related External\n Products are subject to applicable additional agreements with the relevant\n provider of the External Products. In no event shall the open source license\n that governs this project grant any rights in or to any External Products,or\n alter, expand or supersede any terms of the applicable additional agreements.\n If you have a valid license agreement with SAP for the use of a particular SAP\n External Product, then you may make use of any API Calls included in this\n project's code for that SAP External Product, subject to the terms of such\n license agreement. If you do not have a valid license agreement for the use of\n a particular SAP External Product, then you may only make use of any API Calls\n in this project for that SAP External Product for your internal, non-productive\n and non-commercial test and evaluation of such API Calls. Nothing herein grants\n you any rights to use or access any SAP External Product, or provide any third\n parties the right to use of access any SAP External Product, through API Calls."
 
+# Default annotation for everything (acts as a fallback). More specific
+# annotations below take precedence for generated / binary assets that cannot
+# carry an inline SPDX header.
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2024 SAP SE or an SAP affiliate company and Greenhouse contributors"
+SPDX-FileCopyrightText = "2026 SAP SE or an SAP affiliate company and Cloudoperators contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Third-party logos used in the mandatory funding/governance footer. These are
+# NOT owned by this project; attribute the respective rights holders. Their use
+# here is for the required funding acknowledgement / project governance notice.
+[[annotations]]
+path = ["static/img/logos/BMWK-EU.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "Bundesministerium für Wirtschaft und Klimaschutz (BMWK) / European Union"
+SPDX-License-Identifier = "LicenseRef-EU-funding-logo"
+
+[[annotations]]
+path = ["static/img/logos/neonephos_logo_white.svg"]
+precedence = "override"
+SPDX-FileCopyrightText = "NeoNephos Foundation"
+SPDX-License-Identifier = "LicenseRef-NeoNephos-trademark"
+
+# Lockfiles, config and static assets that cannot hold a comment header.
+[[annotations]]
+path = [
+  "bun.lock",
+  "static/img/**",
+  "static/.nojekyll",
+  "static/manifest.json",
+  "blog/**/*.jpeg",
+  "blog/**/*.jpg",
+  "blog/**/*.png",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 SAP SE or an SAP affiliate company and Cloudoperators contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Markdown / MDX content: MDX only supports {/* */} comments, which REUSE does
+# not parse as SPDX tags, so license these files via this annotation instead of
+# an inline header.
+[[annotations]]
+path = [
+  "docs/**",
+  "blog/**/*.md",
+  "blog/**/*.mdx",
+  "src/pages/**/*.md",
+  "src/pages/**/*.mdx",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 SAP SE or an SAP affiliate company and Cloudoperators contributors"
 SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,40 @@
+---
+title: Installation
+sidebar_position: 1
+description: Install the Cloudoperators tooling.
+---
+
+# Installation
+
+This guide walks you through installing the Cloudoperators tooling.
+
+## Prerequisites
+
+- A Kubernetes cluster (v1.28+)
+- [`kubectl`](https://kubernetes.io/docs/tasks/tools/) configured for your cluster
+- [Helm](https://helm.sh/) 3.12+
+
+## Install with Helm
+
+```bash
+helm repo add cloudoperators https://cloudoperators.github.io/charts
+helm repo update
+helm install my-release cloudoperators/operator --namespace cloud-operators --create-namespace
+```
+
+## Verify the installation
+
+```bash
+kubectl get pods -n cloud-operators
+```
+
+You should see the controller pod reach `Running` state:
+
+```text
+NAME                        READY   STATUS    RESTARTS   AGE
+operator-5d8f6c9b7d-abcde   1/1     Running   0          30s
+```
+
+:::note
+Replace `my-release` with a name that fits your environment's conventions.
+:::

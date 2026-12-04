@@ -1,0 +1,35 @@
+---
+slug: introducing-cloud-operators
+title: Introducing Cloudoperators
+authors: [cloudops]
+tags: [announcement, kubernetes]
+---
+
+We're excited to open source **Cloudoperators** — a collection of tooling for
+operating cloud infrastructure at scale, built on the Kubernetes controller
+pattern.
+
+{/* truncate */}
+
+## Why we built it
+
+Operating infrastructure reliably means more than deploying it once. Teams need
+reconciliation, observability, and sane defaults. Cloudoperators brings these
+together under an Apache-2.0 license.
+
+## What's in the box
+
+- A set of Kubernetes controllers for common operational workflows
+- Prometheus metrics and Grafana dashboards out of the box
+- A CLI for day-to-day operations
+
+```mermaid
+flowchart LR
+    Git[Git] --> CI[CI/CD]
+    CI --> Cluster[(Kubernetes)]
+    Cluster --> Ops[Cloudoperators]
+    Ops --> Obs[Dashboards & Alerts]
+```
+
+Head over to the [docs](/docs/intro) to get started, and star us on
+[GitHub](https://github.com/cloudoperators)!

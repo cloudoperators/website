@@ -1,0 +1,44 @@
+---
+title: Quick Start
+sidebar_position: 2
+description: Run your first workflow end to end.
+---
+
+# Quick Start
+
+With the operator [installed](./installation), let's deploy a first resource.
+
+## 1. Create a manifest
+
+```yaml title="example.yaml"
+apiVersion: cloudoperators.io/v1alpha1
+kind: Workload
+metadata:
+  name: hello
+  namespace: cloud-operators
+spec:
+  replicas: 2
+  image: nginx:1.27
+```
+
+## 2. Apply it
+
+```bash
+kubectl apply -f example.yaml
+```
+
+## 3. Watch it reconcile
+
+```mermaid
+sequenceDiagram
+    participant U as You
+    participant K as Kubernetes API
+    participant C as Controller
+    U->>K: kubectl apply example.yaml
+    K-->>C: Workload created event
+    C->>K: Create Deployment + Service
+    K-->>U: Resources Ready
+```
+
+That's it — you've run your first Cloudoperators workflow. Continue with the
+[Guides](/docs/category/guides) to go deeper.
