@@ -41,7 +41,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="Open source tooling for operating cloud infrastructure at scale.">
+      description="An extensible and customizable set of tools & processes for operating Kubernetes based cloud native infrastructure.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

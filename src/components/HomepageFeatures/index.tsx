@@ -14,12 +14,21 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Kubernetes Native',
+    title: 'Greenhouse the Operations Platform',
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Built on the controller pattern you already know. Declare the state you
-        want and let the operators reconcile the rest.
+        Greenhouse is a Kubernetes native operations platform that centralizes
+        orchestration of tooling, access, and automation for large-scale cloud infrastructure.
+      </>
+    ),
+  },
+  {
+    title: 'Infrastructure at a Glance',
+    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    description: (
+      <>
+        A holistic and customizable dasboards for ultimate visibility into your infrastructure
       </>
     ),
   },
@@ -28,19 +37,79 @@ const FeatureList: FeatureItem[] = [
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Prometheus metrics, structured logs and ready-to-use dashboards ship out
+        Metrics, structured logs and ready-to-use dashboards ship out
         of the box so you can operate with confidence.
       </>
     ),
   },
   {
-    title: 'Open Source',
+    title: 'Security & Compliance',
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Apache-2.0 licensed and developed in the open at{' '}
-        <a href="https://github.com/cloudoperators">github.com/cloudoperators</a>.
-        Contributions welcome.
+        Automated vulnerability and compliance scans and dashboards via Heureka
+        plugin providing instant visibility into the cloud compliance landscape.
+      </>
+    ),
+  },
+  {
+    title: 'Extensible Ecosystem',
+    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    description: (
+      <>
+        Develop extensions and plugins for your needs and expose them via the
+        Juno UI library.
+      </>
+    ),
+  },
+  {
+    title: 'Tooling Autodiscovery and Configuration',
+    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    description: (
+      <>
+        Get your tooling derived from the cluster metadata and ingested from
+        already deployed tooling for seamless integration.
+      </>
+    ),
+  },
+  {
+    title: 'Automated Notification and Alert Propagation',
+    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    description: (
+      <>
+        Automatically route notifications and alerts to the right teams based
+        on tools and components ownership.
+      </>
+    ),
+  },
+  {
+    title: 'Sustainability out of the Box',
+    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    description: (
+      <>
+        Collect and analyze logs from your infrastructure to calculate a set of
+        sustainability metrics for your compliance and CO₂ reporting. Customize
+        it for your organizational needs.
+      </>
+    ),
+  },
+  {
+    title: 'Gardener as a First-Class Citizen',
+    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    description: (
+      <>
+        Just put a label on a Gardener cluster and Greenhouse immediately knows
+        how and what to deploy.
+      </>
+    ),
+  },
+  {
+    title: 'Seamless Permission Management',
+    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    description: (
+      <>
+        Manage access and permissions in a declarative way that scales with your
+        infrastructure and based on your team setup.
       </>
     ),
   },
