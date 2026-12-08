@@ -12,7 +12,7 @@ const projectName = 'website';
 
 const config: Config = {
   title: 'Cloudoperators',
-  tagline: 'Open source tooling for operating cloud infrastructure at scale',
+  tagline: 'An extensible and customizable set of tools & processes for operating Kubernetes based cloud native infrastructure',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
